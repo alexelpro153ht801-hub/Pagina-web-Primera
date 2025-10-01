@@ -1,0 +1,244 @@
+:root {
+    --color-principal: #54C0DA;
+    --color-secundario: #BDE4F0;
+    --color-fondo: #F6F2F1;
+    --color-texto-header: #FFFFFF;
+    --color-oscuro: #343A40;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--color-oscuro);
+    background-color: var(--color-fondo);
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.15;
+    z-index: -2;
+    pointer-events: none;
+}
+
+/* RUTAS CORRECTAS A LOS FONDOS */
+body.fondo_index::before { background-image: url('../img/fondo_index.jpg'); }
+body.fondo_acercade::before { background-image: url('../img/fondo_acercade.jpg'); }
+body.fondo_servicios::before { background-image: url('../img/fondo_servicios.jpg'); }
+body.fondo_recursos::before { background-image: url('../img/fondo_recursos.jpg'); }
+body.fondo_contacto::before { background-image: url('../img/fondo_contacto.jpg'); }
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background-color: var(--color-secundario);
+    color: var(--color-oscuro);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 5px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    background-color: transparent;
+}
+
+.logo img {
+    display: block;
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+    width: 60px;
+    height: auto;
+    image-rendering: auto;
+    mix-blend-mode: multiply;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--color-oscuro);
+    padding: 10px 15px;
+    display: block;
+    transition: background-color 0.3s;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+    background-color: var(--color-principal);
+    border-radius: 5px;
+    color: var(--color-texto-header);
+}
+
+main {
+    padding: 40px 5%;
+    min-height: 70vh;
+    background-color: var(--color-fondo);
+    margin: 30px auto;
+    max-width: 1100px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+#hero {
+    text-align: center;
+    padding: 50px 0;
+    background: var(--color-principal);
+    color: var(--color-texto-header);
+    border-radius: 8px;
+    margin-bottom: 40px;
+}
+
+.btn-principal {
+    display: inline-block;
+    background-color: var(--color-oscuro);
+    color: var(--color-texto-header);
+    padding: 10px 25px;
+    text-decoration: none;
+    border-radius: 50px;
+    margin-top: 20px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.btn-principal:hover {
+    background-color: var(--color-secundario);
+    color: var(--color-oscuro);
+}
+
+article {
+    background-color: #FFFFFF;
+    padding: 30px;
+    margin-bottom: 25px;
+    border-left: 4px solid var(--color-principal);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+aside {
+    float: right;
+    width: 30%;
+    padding: 20px;
+    margin-left: 20px;
+    background-color: var(--color-secundario);
+    border-radius: 5px;
+    font-style: italic;
+    color: var(--color-oscuro);
+}
+
+aside ul, aside ol {
+    padding-left: 20px;
+}
+
+.main-content::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+.contact-form-section {
+    width: 65%;
+    float: left;
+}
+
+.contact-form label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--color-secundario);
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.contact-info {
+    width: 30%;
+    float: right;
+    padding: 20px;
+    background-color: var(--color-principal);
+    color: var(--color-texto-header);
+    border-radius: 5px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: var(--color-oscuro);
+    color: var(--color-fondo);
+    margin-top: 20px;
+}
+
+.footer-links a {
+    color: var(--color-principal);
+    text-decoration: none;
+    margin: 0 10px;
+    transition: color 0.3s;
+}
+
+.social-links a img {
+    width: 80px;
+    height: 80px;
+    margin: 0 5px;
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        padding: 15px 3%;
+    }
+    nav ul {
+        flex-direction: column;
+        width: 100%;
+        margin-top: 10px;
+    }
+    nav ul li a {
+        padding: 8px 0;
+        text-align: center;
+    }
+    
+    aside, .contact-form-section, .contact-info {
+        width: 100%;
+        float: none;
+        margin: 20px 0 0 0;
+    }
+
+    .social-links a img {
+        width: 60px;
+        height: 60px;
+        margin: 5px 5px;
+    }
+
+    .logo img {
+        height: 50px;
+    }
+}
